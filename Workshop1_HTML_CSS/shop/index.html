@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- index.html : the HOME page. It shows the products. -->
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Shop - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Header START ===== -->
+<img src="images/logo.png" width="80">
+<h1>My Shop</h1>
+<p>Welcome! Pick something you like.</p>
+<!-- ===== Header END ===== -->
+
+<!-- ===== Navigation Bar START ===== -->
+<p>
+<a href="index.html">Home</a> |
+<a href="cart.html">Cart</a> |
+<a href="javascript:logout()">Log out</a>
+</p>
+<!-- ===== Navigation Bar END ===== -->
+
+<!-- ===== Product Section START ===== -->
+<!-- One row for each product. To add a product, copy a whole row: from <tr> to </tr>. -->
+<table border="1">
+<tr><th>Picture</th><th>Product</th><th>Price</th><th>Stock</th><th></th></tr>
+<tr>
+  <td><img src="images/earbuds.png" width="120"></td>
+  <td>Wireless Earbuds</td>
+  <td>$49.90</td>
+  <td>12</td>
+  <td><a href="cart.html">Add to cart</a></td>
+</tr>
+<tr>
+  <td><img src="images/keyboard.png" width="120"></td>
+  <td>Mechanical Keyboard</td>
+  <td>$89.00</td>
+  <td>6</td>
+  <td><a href="cart.html">Add to cart</a></td>
+</tr>
+<tr>
+  <td><img src="images/speaker.png" width="120"></td>
+  <td>Portable Speaker</td>
+  <td>$39.90</td>
+  <td>15</td>
+  <td><a href="cart.html">Add to cart</a></td>
+</tr>
+<tr>
+  <td><img src="images/powerbank.png" width="120"></td>
+  <td>Power Bank</td>
+  <td>$29.90</td>
+  <td>20</td>
+  <td><a href="cart.html">Add to cart</a></td>
+</tr>
+</table>
+<!-- ===== Product Section END ===== -->
+
+<!-- ===== Footer START ===== -->
+<p>Made by: Your Name</p>
+<!-- ===== Footer END ===== -->
+
+<script src="logout.js"></script>
+</body>
+</html>

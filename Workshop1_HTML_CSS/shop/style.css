@@ -1,0 +1,33 @@
+/* style.css : the colours and fonts of EVERY page.
+   Change a value, save (Ctrl+S), then refresh the browser (F5). */
+
+/* The whole page */
+body {
+    background-color: white;   /* page colour */
+    color: black;              /* text colour */
+    font-family: Arial;        /* text font */
+    font-size: 16px;           /* text size */
+}
+
+/* The shop name at the top */
+h1 {
+    color: teal;
+    font-size: 40px;
+}
+
+/* The top row of every table */
+th {
+    background-color: teal;
+    color: white;
+    padding: 8px;
+}
+
+/* All the other table cells */
+td {
+    padding: 8px;
+}
+
+/* The links */
+a {
+    color: teal;
+}

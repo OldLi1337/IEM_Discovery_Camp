@@ -1,41 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- success.html : the PAYMENT SUCCESSFUL page -->
 <html>
-<head>
-<meta charset="UTF-8">
-<title>My Shop - Thank you</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Shop - Thank you</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== Header START ===== -->
+    <header>
+      <!-- Logo -->
+      <img src="images/logo.png" width="80" />
+      <!-- Website Title -->
+      <h1>My Shop</h1>
+      <!-- Welcome Message -->
+      <p>Welcome! Pick something you like.</p>
+      <!-- ===== Navigation Bar START ===== -->
+      <nav>
+        <a href="index.html">Home</a> | <a href="cart.html">Cart</a> |
+        <a href="javascript:logout()">Log out</a>
+      </nav>
+      <!-- ===== Navigation Bar END ===== -->
+    </header>
+    <!-- ===== Header END ===== -->
 
-<!-- ===== Header START ===== -->
-<img src="images/logo.png" width="80">
-<h1>My Shop</h1>
-<!-- ===== Header END ===== -->
+    <main>
+      <!-- ===== Payment Successful START ===== -->
+      <h2>Payment successful!</h2>
+      <img src="images/success.png" width="100" />
+      <p>Thank you for shopping with us. Your order is on the way.</p>
 
-<!-- ===== Navigation Bar START ===== -->
-<p>
-<a href="index.html">Home</a> |
-<a href="cart.html">Cart</a> |
-<a href="javascript:logout()">Log out</a>
-</p>
-<!-- ===== Navigation Bar END ===== -->
+      <!-- This button takes you back to the home page -->
+      <form action="index.html">
+        <input type="submit" value="Back to home" />
+      </form>
+      <!-- ===== Payment Successful END ===== -->
+    </main>
 
-<!-- ===== Payment Successful START ===== -->
-<h2>Payment successful!</h2>
-<img src="images/success.png" width="100">
-<p>Thank you for shopping with us. Your order is on the way.</p>
+    <!-- ===== Footer START ===== -->
+    <footer>
+      <p>Made by: Your Name</p>
+    </footer>
+    <!-- ===== Footer END ===== -->
 
-<!-- This button takes you back to the home page -->
-<form action="index.html">
-<input type="submit" value="Back to home">
-</form>
-<!-- ===== Payment Successful END ===== -->
-
-<!-- ===== Footer START ===== -->
-<p>Made by: Your Name</p>
-<!-- ===== Footer END ===== -->
-
-<script src="logout.js"></script>
-</body>
+    <script src="logout.js"></script>
+  </body>
 </html>

@@ -1,52 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- payment.html : the PAYMENT page. It lists the products to pay for. -->
 <html>
-<head>
-<meta charset="UTF-8">
-<title>My Shop - Payment</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Shop - Payment</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== Header START ===== -->
+    <header>
+      <!-- Logo -->
+      <img src="images/logo.png" width="80" />
+      <!-- Website Title -->
+      <h1>My Shop</h1>
+      <!-- Welcome Message -->
+      <p>Welcome! Pick something you like.</p>
+      <!-- ===== Navigation Bar START ===== -->
+      <nav>
+        <a href="index.html">Home</a> | <a href="cart.html">Cart</a> |
+        <a href="javascript:logout()">Log out</a>
+      </nav>
+      <!-- ===== Navigation Bar END ===== -->
+    </header>
+    <!-- ===== Header END ===== -->
 
-<!-- ===== Header START ===== -->
-<img src="images/logo.png" width="80">
-<h1>My Shop</h1>
-<!-- ===== Header END ===== -->
+    <main>
+      <!-- ===== Payment START ===== -->
+      <h2>Payment</h2>
+      <p>Please check your order:</p>
+      <table border="1">
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+        </tr>
+        <tr>
+          <td>Wireless Earbuds</td>
+          <td>$49.90</td>
+        </tr>
+        <tr>
+          <td>Power Bank</td>
+          <td>$29.90</td>
+        </tr>
+        <tr>
+          <th>Total</th>
+          <th>$79.80</th>
+        </tr>
+      </table>
+      <!-- The "Pay now" button opens the success page -->
+      <form action="success.html">
+        <p><input type="submit" value="Pay now" /></p>
+      </form>
+      <!-- ===== Payment END ===== -->
+    </main>
 
-<!-- ===== Navigation Bar START ===== -->
-<p>
-<a href="index.html">Home</a> |
-<a href="cart.html">Cart</a> |
-<a href="javascript:logout()">Log out</a>
-</p>
-<!-- ===== Navigation Bar END ===== -->
+    <!-- ===== Footer START ===== -->
+    <footer>
+      <p>Made by: Your Name</p>
+    </footer>
+    <!-- ===== Footer END ===== -->
 
-<!-- ===== Payment START ===== -->
-<h2>Payment</h2>
-<p>Please check your order:</p>
-<table border="1">
-<tr><th>Product</th><th>Price</th></tr>
-<tr>
-  <td>Wireless Earbuds</td>
-  <td>$49.90</td>
-</tr>
-<tr>
-  <td>Power Bank</td>
-  <td>$29.90</td>
-</tr>
-<tr><th>Total</th><th>$79.80</th></tr>
-</table>
-
-<!-- The "Pay now" button opens the success page -->
-<form action="success.html">
-<p><input type="submit" value="Pay now"></p>
-</form>
-<!-- ===== Payment END ===== -->
-
-<!-- ===== Footer START ===== -->
-<p>Made by: Your Name</p>
-<!-- ===== Footer END ===== -->
-
-<script src="logout.js"></script>
-</body>
+    <script src="logout.js"></script>
+  </body>
 </html>

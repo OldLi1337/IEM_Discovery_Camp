@@ -1,50 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- cart.html : the SHOPPING CART page.
      In Workshop 1 the cart always shows the same two products. -->
 <html>
-<head>
-<meta charset="UTF-8">
-<title>My Shop - Cart</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Shop - Cart</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== Header START ===== -->
+    <header>
+      <!-- Logo -->
+      <img src="images/logo.png" width="80" />
+      <!-- Website Title -->
+      <h1>My Shop</h1>
+      <!-- Welcome Message -->
+      <p>Welcome! Pick something you like.</p>
+      <!-- ===== Navigation Bar START ===== -->
+      <nav>
+        <a href="index.html">Home</a> | <a href="cart.html">Cart</a> |
+        <a href="javascript:logout()">Log out</a>
+      </nav>
+      <!-- ===== Navigation Bar END ===== -->
+    </header>
+    <!-- ===== Header END ===== -->
 
-<!-- ===== Header START ===== -->
-<img src="images/logo.png" width="80">
-<h1>My Shop</h1>
-<!-- ===== Header END ===== -->
+    <main>
+      <!-- ===== Shopping Cart START ===== -->
+      <h2>Your Shopping Cart</h2>
+      <table border="1">
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th></th>
+        </tr>
+        <tr>
+          <td>Wireless Earbuds</td>
+          <td>$49.90</td>
+          <td><a href="cart.html">Remove</a></td>
+        </tr>
+        <tr>
+          <td>Power Bank</td>
+          <td>$29.90</td>
+          <td><a href="cart.html">Remove</a></td>
+        </tr>
+        <tr>
+          <th>Total</th>
+          <th>$79.80</th>
+          <th></th>
+        </tr>
+      </table>
+      <p>
+        <a href="index.html">Continue shopping</a> or
+        <a href="payment.html">Go to payment</a>
+      </p>
+      <!-- ===== Shopping Cart END ===== -->
+    </main>
 
-<!-- ===== Navigation Bar START ===== -->
-<p>
-<a href="index.html">Home</a> |
-<a href="cart.html">Cart</a> |
-<a href="javascript:logout()">Log out</a>
-</p>
-<!-- ===== Navigation Bar END ===== -->
+    <!-- ===== Footer START ===== -->
+    <footer>
+      <p>Made by: Your Name</p>
+    </footer>
+    <!-- ===== Footer END ===== -->
 
-<!-- ===== Shopping Cart START ===== -->
-<h2>Your Shopping Cart</h2>
-<table border="1">
-<tr><th>Product</th><th>Price</th><th></th></tr>
-<tr>
-  <td>Wireless Earbuds</td>
-  <td>$49.90</td>
-  <td><a href="cart.html">Remove</a></td>
-</tr>
-<tr>
-  <td>Power Bank</td>
-  <td>$29.90</td>
-  <td><a href="cart.html">Remove</a></td>
-</tr>
-<tr><th>Total</th><th>$79.80</th><th></th></tr>
-</table>
-<p><a href="index.html">Continue shopping</a> or <a href="payment.html">Go to payment</a></p>
-<!-- ===== Shopping Cart END ===== -->
-
-<!-- ===== Footer START ===== -->
-<p>Made by: Your Name</p>
-<!-- ===== Footer END ===== -->
-
-<script src="logout.js"></script>
-</body>
+    <script src="logout.js"></script>
+  </body>
 </html>

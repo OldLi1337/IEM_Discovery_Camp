@@ -1,24 +1,34 @@
-/* style.css : the colours and fonts of EVERY page.
-   Change a value, save (Ctrl+S), then refresh the browser (F5). */
+/* ============================================
+   CHANGE YOUR COLOURS HERE
+   ============================================
+   Change the values after the -- names, save,
+   then refresh the browser (F5).
+*/
+:root {
+    --page-colour: white;
+    --text-colour: black;
+    --main-colour: teal;
+    --header-text-colour: white;
+}
 
 /* The whole page */
 body {
-    background-color: white;   /* page colour */
-    color: black;              /* text colour */
+    background-color: var(--page-colour);
+    color: var(--text-colour);
     font-family: Arial;        /* text font */
     font-size: 16px;           /* text size */
 }
 
 /* The shop name at the top */
 h1 {
-    color: teal;
+    color: var(--main-colour);
     font-size: 40px;
 }
 
 /* The top row of every table */
 th {
-    background-color: teal;
-    color: white;
+    background-color: var(--main-colour);
+    color: var(--header-text-colour);
     padding: 8px;
 }
 
@@ -29,5 +39,5 @@ td {
 
 /* The links */
 a {
-    color: teal;
+    color: var(--main-colour);
 }

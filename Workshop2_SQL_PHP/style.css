@@ -1,0 +1,43 @@
+/* ============================================
+   CHANGE YOUR COLOURS HERE
+   ============================================
+   Change the values after the -- names, save,
+   then refresh the browser (F5).
+*/
+:root {
+    --page-colour: white;
+    --text-colour: black;
+    --main-colour: teal;
+    --header-text-colour: white;
+}
+
+/* The whole page */
+body {
+    background-color: var(--page-colour);
+    color: var(--text-colour);
+    font-family: Arial;        /* text font */
+    font-size: 16px;           /* text size */
+}
+
+/* The shop name at the top */
+h1 {
+    color: var(--main-colour);
+    font-size: 40px;
+}
+
+/* The top row of every table */
+th {
+    background-color: var(--main-colour);
+    color: var(--header-text-colour);
+    padding: 8px;
+}
+
+/* All the other table cells */
+td {
+    padding: 8px;
+}
+
+/* The links */
+a {
+    color: var(--main-colour);
+}

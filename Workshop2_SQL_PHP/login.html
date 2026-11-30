@@ -1,0 +1,31 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Shop - Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== Header START ===== -->
+    <header>
+      <!-- Logo -->
+      <img src="images/logo.png" width="80" />
+      <!-- Website Title -->
+      <h1>My Shop - Login</h1>
+      <!-- Welcome Message -->
+      <p>Welcome! Please log in.</p>
+    </header>
+    <!-- ===== Header END ===== -->
+    <main>
+      <form action="login.php" method="POST">
+        Username:<br />
+        <input type="text" name="username" /><br /><br />
+        Password:<br />
+        <input type="password" name="password" /><br /><br />
+
+        <input type="submit" name="submit" value="Login" />
+        <input type="reset" name="reset" value="Reset" />
+      </form>
+      <a href="register.html">Don't have an account? Register here.</a>
+    </main>
+  </body>
+</html>

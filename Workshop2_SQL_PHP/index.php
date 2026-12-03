@@ -1,6 +1,12 @@
-<?php
+<?php // index.php : the HOME page. The products come from the database.
 session_start();
+include "dbconnect.php";
+
+// Get all the products from the "products" table
+$query = 'select * from products';
+$result = $dbcnx->query($query);
 ?>
+<!DOCTYPE html>
 <html>
   <head>
     <meta charset="UTF-8" />
@@ -18,7 +24,7 @@ session_start();
       <p>Welcome! Pick something you like.</p>
       <!-- ===== Navigation Bar START ===== -->
       <nav>
-        <a href="index.php">Home</a> | <a href="cart.html">Cart</a> |
+        <a href="index.php">Home</a> | <a href="cart.php">Cart</a> |
         <?php if (isset($_SESSION['valid_user'])): ?>
           Welcome, <?= htmlspecialchars($_SESSION['valid_user'], ENT_QUOTES, 'UTF-8') ?>.
           <a href="logout.php">Log out</a>
@@ -32,8 +38,32 @@ session_start();
      
     <main>
       <!-- ===== Product Section START ===== -->
-      <!-- One row for each product. To add a product, copy a whole row: from <tr> to </tr>. -->
-      
+      <!-- One table row for each row of the "products" table in the database.
+           To add a product, add a row to that table in phpMyAdmin. -->
+      <table border="1">
+        <tr>
+          <th>Picture</th>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th></th>
+        </tr>
+        <!-- The while loop repeats the row below once for each product.
+             The "Add to cart" link tells cart.php which product to add, for example cart.php?buy=3 -->
+        <?php while ($row = $result->fetch_assoc()): ?>
+          <tr>
+            <td><img src="images/<?= htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') ?>" width="120" /></td>
+            <td><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></td>
+            <td>$<?= $row['price'] ?></td>
+            <td><?= $row['stock'] ?></td>
+            <?php if ($row['stock'] > 0): ?>
+              <td><a href="cart.php?buy=<?= $row['id'] ?>">Add to cart</a></td>
+            <?php else: ?>
+              <td>Sold out</td>
+            <?php endif; ?>
+          </tr>
+        <?php endwhile; ?>
+      </table>
       <!-- ===== Product Section END ===== -->
     </main>
     <!-- ===== Footer START ===== -->

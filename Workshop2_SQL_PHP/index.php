@@ -40,33 +40,27 @@ $result = $dbcnx->query($query);
      
     <main>
       <!-- ===== Product Section START ===== -->
-      <!-- One table row for each row of the "products" table in the database.
+      <!-- The products are shown as cards in a grid: as many cards in each row as fit.
+           One card for each row of the "products" table in the database.
            To add a product, add a row to that table in phpMyAdmin. -->
-      <table border="1">
-        <tr>
-          <th>Picture</th>
-          <th>Product</th>
-          <th>Price</th>
-          <th>Stock</th>
-          <th></th>
-        </tr>
-        <!-- The while loop repeats the row below once for each product.
+      <div class="product-grid">
+        <!-- The while loop repeats the card below once for each product.
              The "Add to cart" link tells cart.php which product to add (its product_id),
              for example cart.php?buy=3 -->
         <?php while ($row = $result->fetch_assoc()): ?>
-          <tr>
-            <td><img src="images/<?= htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') ?>" width="120" /></td>
-            <td><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></td>
-            <td>$<?= $row['price'] ?></td>
-            <td><?= $row['stock'] ?></td>
+          <div class="product-card">
+            <img src="images/<?= htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') ?>" />
+            <h3><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+            <p class="price">$<?= $row['price'] ?></p>
+            <p>Stock: <?= $row['stock'] ?></p>
             <?php if ($row['stock'] > 0): ?>
-              <td><a href="cart.php?buy=<?= $row['product_id'] ?>">Add to cart</a></td>
+              <a class="btn" href="cart.php?buy=<?= $row['product_id'] ?>">Add to cart</a>
             <?php else: ?>
-              <td>Sold out</td>
+              <p>Sold out</p>
             <?php endif; ?>
-          </tr>
+          </div>
         <?php endwhile; ?>
-      </table>
+      </div>
       <!-- ===== Product Section END ===== -->
     </main>
     <!-- ===== Footer START ===== -->

@@ -5,39 +5,102 @@
    then refresh the browser (F5).
 */
 :root {
-    --page-colour: white;
-    --text-colour: black;
-    --main-colour: teal;
-    --header-text-colour: white;
+  --page-colour: white;
+  --text-colour: black;
+  --main-colour: teal;
+  --secondary-text-colour: white;
 }
 
 /* The whole page */
 body {
-    background-color: var(--page-colour);
-    color: var(--text-colour);
-    font-family: Arial;        /* text font */
-    font-size: 16px;           /* text size */
+  background-color: var(--page-colour);
+  color: var(--text-colour);
+  font-family: Arial; /* text font */
+  font-size: 16px; /* text size */
+  width: 80%; /* page width */
+  height: 100%; /* page height */
+  min-height: 100%; /* minimum page height */
+  margin: auto;
 }
 
 /* The shop name at the top */
 h1 {
-    color: var(--main-colour);
-    font-size: 40px;
+  color: var(--main-colour);
+  font-size: 40px;
 }
 
 /* The top row of every table */
 th {
-    background-color: var(--main-colour);
-    color: var(--header-text-colour);
-    padding: 8px;
+  background-color: var(--main-colour);
+  color: var(--secondary-text-colour);
+  padding: 8px;
 }
 
 /* All the other table cells */
 td {
-    padding: 8px;
+  padding: 8px;
 }
 
 /* The links */
 a {
-    color: var(--main-colour);
+  color: var(--main-colour);
+}
+
+/* The "Pay now" and "Back to home" buttons */
+.btn {
+  background-color: var(--main-colour);
+  color: var(--secondary-text-colour);
+  border: none;
+  padding: 8px 16px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  font-size: 16px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+#logo-content {
+  margin: 10px auto;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#logo-img {
+  width: 100px;
+  height: auto;
+  margin-right: 10px;
+}
+
+#welcome-message {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Navigation bar */
+nav {
+  background-color: var(--main-colour);
+  color: var(--secondary-text-colour);
+  padding: 8px;
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: var(--secondary-text-colour);
+  text-decoration: none;
+  padding: 8px;
+  font-weight: bold;
+}
+
+/* Footer */
+footer {
+  background-color: var(--main-colour);
+  color: var(--secondary-text-colour);
+  padding: 8px;
+  text-align: center;
+  margin-top: 20px;
 }

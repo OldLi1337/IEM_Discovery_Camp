@@ -107,6 +107,7 @@ $total = 0;   // the total price, added up in the table below
     <!-- ===== Footer START ===== -->
     <footer>
       <p>Made by: Your Name</p>
+      <p>Copyright &copy; 2026 My Shop. All rights reserved.</p>
     </footer>
     <!-- ===== Footer END ===== -->
 

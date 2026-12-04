@@ -16,12 +16,14 @@ $result = $dbcnx->query($query);
   <body>
     <!-- ===== Header START ===== -->
     <header>
-      <!-- Logo -->
-      <img src="images/logo.png" width="80" />
-      <!-- Website Title -->
-      <h1>My Shop</h1>
+      <div id="logo-content">
+        <!-- Logo -->
+        <img id="logo-img" src="images/logo.png"/>
+        <!-- Website Title -->
+        <h1>My Shop</h1>
+      </div>
       <!-- Welcome Message -->
-      <p>Welcome! Pick something you like.</p>
+      <p id="welcome-message">Welcome! Pick something you like.</p>
       <!-- ===== Navigation Bar START ===== -->
       <nav>
         <a href="index.php">Home</a> | <a href="cart.php">Cart</a> |
@@ -69,6 +71,7 @@ $result = $dbcnx->query($query);
     <!-- ===== Footer START ===== -->
     <footer>
       <p>Made by: Your Name</p>
+      <p>Copyright &copy; 2026 My Shop. All rights reserved.</p>
     </footer>
     <!-- ===== Footer END ===== -->
 

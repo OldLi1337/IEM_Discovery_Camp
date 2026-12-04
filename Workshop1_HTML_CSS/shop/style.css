@@ -46,7 +46,7 @@ a {
   color: var(--main-colour);
 }
 
-/* The "Pay now" and "Back to home" buttons */
+/* Button Style */
 .btn {
   background-color: var(--main-colour);
   color: var(--secondary-text-colour);

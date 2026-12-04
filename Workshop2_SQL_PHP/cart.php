@@ -112,7 +112,7 @@ $total = 0;   // the total price, added up in the table below
 
       <?php if ($cart->num_rows == 0): ?>
         <p>Your cart is empty.</p>
-        <p><a href="index.php">Continue shopping</a></p>
+        <a href="index.php" class="btn">Continue shopping</a>
       <?php else: ?>
         <table border="1">
           <tr>
@@ -153,8 +153,8 @@ $total = 0;   // the total price, added up in the table below
           </tr>
         </table>
         <p>
-          <a href="index.php">Continue shopping</a> or
-          <a href="payment.php">Go to payment</a>
+          <a href="index.php" class="btn">Continue shopping</a>
+          <a href="payment.php" class="btn">Go to payment</a>
         </p>
       <?php endif; ?>
       <!-- ===== Shopping Cart END ===== -->
@@ -163,6 +163,7 @@ $total = 0;   // the total price, added up in the table below
     <!-- ===== Footer START ===== -->
     <footer>
       <p>Made by: Your Name</p>
+      <p>Copyright &copy; 2026 My Shop. All rights reserved.</p>
     </footer>
     <!-- ===== Footer END ===== -->
 

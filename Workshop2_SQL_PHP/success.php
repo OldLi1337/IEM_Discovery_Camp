@@ -105,7 +105,7 @@ $items = $dbcnx->query($query);
 
       <!-- This button takes you back to the home page -->
       <form action="index.php">
-        <p><input type="submit" value="Back to home" /></p>
+        <input type="submit" value="Back to home" class="btn" />
       </form>
       <!-- ===== Payment Successful END ===== -->
     </main>
@@ -113,6 +113,7 @@ $items = $dbcnx->query($query);
     <!-- ===== Footer START ===== -->
     <footer>
       <p>Made by: Your Name</p>
+      <p>Copyright &copy; 2026 My Shop. All rights reserved.</p>
     </footer>
     <!-- ===== Footer END ===== -->
 

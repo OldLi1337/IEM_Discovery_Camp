@@ -8,67 +8,70 @@ $result = $dbcnx->query($query);
 ?>
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="UTF-8" />
-    <title>My Shop - Home</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <!-- ===== Header START ===== -->
-    <header>
-      <div id="logo-content">
-        <!-- Logo -->
-        <img id="logo-img" src="images/logo.png"/>
-        <!-- Website Title -->
-        <h1>My Shop</h1>
-      </div>
-      <!-- Welcome Message -->
-      <p id="welcome-message">Welcome! Pick something you like.</p>
-      <!-- ===== Navigation Bar START ===== -->
-      <nav>
-        <a href="index.php">Home</a> | <a href="cart.php">Cart</a> |
-        <?php if (isset($_SESSION['valid_user'])): ?>
-          Welcome, <?= htmlspecialchars($_SESSION['valid_user'], ENT_QUOTES, 'UTF-8') ?>.
-          <a href="logout.php">Log out</a>
-        <?php else: ?>
-          <a href="login.html">Login</a>
-        <?php endif; ?>
-      </nav>
-      <!-- ===== Navigation Bar END ===== -->
-    </header>
-    <!-- ===== Header END ===== -->
-     
-    <main>
-      <!-- ===== Product Section START ===== -->
-      <!-- The products are shown as cards in a grid: as many cards in each row as fit.
+
+<head>
+  <meta charset="UTF-8" />
+  <title>My Shop - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===== Header START ===== -->
+  <header>
+    <div id="logo-content">
+      <!-- Logo -->
+      <img id="logo-img" src="images/logo.png" />
+      <!-- Website Title -->
+      <h1>My Shop</h1>
+    </div>
+    <!-- Welcome Message -->
+    <p id="welcome-message">Welcome! Pick something you like.</p>
+    <!-- ===== Navigation Bar START ===== -->
+    <nav>
+      <a href="index.php">Home</a> | <a href="cart.php">Cart</a> |
+      <?php if (isset($_SESSION['valid_user'])): ?>
+        Welcome, <?= htmlspecialchars($_SESSION['valid_user'], ENT_QUOTES, 'UTF-8') ?>.
+        <a href="logout.php">Log out</a>
+      <?php else: ?>
+        <a href="login.html">Login</a>
+      <?php endif; ?>
+    </nav>
+    <!-- ===== Navigation Bar END ===== -->
+  </header>
+  <!-- ===== Header END ===== -->
+
+  <main>
+    <!-- ===== Product Section START ===== -->
+    <!-- The products are shown as cards in a grid: as many cards in each row as fit.
            One card for each row of the "products" table in the database.
            To add a product, add a row to that table in phpMyAdmin. -->
-      <div class="product-grid">
-        <!-- The while loop repeats the card below once for each product.
+    <div class="product-grid">
+      <!-- The while loop repeats the card below once for each product.
              The "Add to cart" link tells cart.php which product to add (its product_id),
              for example cart.php?buy=3 -->
-        <?php while ($row = $result->fetch_assoc()): ?>
-          <div class="product-card">
-            <img src="images/<?= htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') ?>" />
-            <h3><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-            <p class="price">$<?= $row['price'] ?></p>
-            <p>Stock: <?= $row['stock'] ?></p>
-            <?php if ($row['stock'] > 0): ?>
-              <a class="btn" href="cart.php?buy=<?= $row['product_id'] ?>">Add to cart</a>
-            <?php else: ?>
-              <p>Sold out</p>
-            <?php endif; ?>
-          </div>
-        <?php endwhile; ?>
-      </div>
-      <!-- ===== Product Section END ===== -->
-    </main>
-    <!-- ===== Footer START ===== -->
-    <footer>
-      <p>Made by: Your Name</p>
-      <p>Copyright &copy; 2026 My Shop. All rights reserved.</p>
-    </footer>
-    <!-- ===== Footer END ===== -->
+      <?php while ($row = $result->fetch_assoc()): ?>
+        <div class="product-card">
+          <img src="images/<?= htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') ?>" />
+          <h3><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></h3>
+          <p class="price">$<?= $row['price'] ?></p>
+          <p>Stock: <?= $row['stock'] ?></p>
+          <?php if ($row['stock'] > 0): ?>
+            <a class="btn" href="cart.php?buy=<?= $row['product_id'] ?>">Add to cart</a>
+          <?php else: ?>
+            <p><span class="btn-disabled">Sold Out</span></p>
+          <?php endif; ?>
+        </div>
+      <?php endwhile; ?>
+    </div>
+    <!-- ===== Product Section END ===== -->
+  </main>
+  <!-- ===== Footer START ===== -->
+  <footer>
+    <p>Made by: Your Name</p>
+    <p>Copyright &copy; 2026 My Shop. All rights reserved.</p>
+  </footer>
+  <!-- ===== Footer END ===== -->
 
-  </body>
+</body>
+
 </html>

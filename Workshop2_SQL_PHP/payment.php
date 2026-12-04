@@ -156,7 +156,7 @@ $total = 0;   // the total price, added up in the table below
              which saves the order, lowers the stock, empties the cart
              and then opens success.php -->
         <form action="payment.php" method="POST">
-          <p><input type="submit" name="pay" value="Pay now" /></p>
+          <input type="submit" name="pay" value="Pay now" class="btn" />
         </form>
       <?php endif; ?>
       <!-- ===== Payment END ===== -->

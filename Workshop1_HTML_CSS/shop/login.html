@@ -22,8 +22,7 @@
       <p id="welcome-message">Welcome! Pick something you like.</p>
       <!-- ===== Navigation Bar START ===== -->
       <nav>
-        <a href="index.html">Home</a> | <a href="cart.html">Cart</a> |
-        <a href="javascript:logout()">Log out</a>
+        <a href="index.html">Home</a> | <a href="cart.html">Cart</a>
       </nav>
       <!-- ===== Navigation Bar END ===== -->
     </header>
@@ -34,20 +33,13 @@
     <main>
       <h2>Please log in</h2>
       <form action="index.html" method="post">
-        <table>
-          <tr>
-            <td>Username:</td>
-            <td><input type="text" name="username" /></td>
-          </tr>
-          <tr>
-            <td>Password:</td>
-            <td><input type="password" name="password" /></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td><input type="submit" value="Log in" /></td>
-          </tr>
-        </table>
+        Username:<br />
+        <input type="text" name="username" /><br /><br />
+        Password:<br />
+        <input type="password" name="password" /><br /><br />
+
+        <input type="submit" name="submit" value="Login" class="btn" />
+        <input type="reset" name="reset" value="Reset" class="btn" />
       </form>
     </main>
 

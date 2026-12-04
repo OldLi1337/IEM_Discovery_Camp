@@ -7,26 +7,67 @@ if (!isset($_SESSION['valid_user'])) {
     header("Location: login.html");
     exit;
 }
+$username = $_SESSION['valid_user'];
 
-// The cart is a list of product ids, kept in the session.
-// The first time, start with an empty list.
-if (!isset($_SESSION['cart'])) {
-    $_SESSION['cart'] = array();
-}
+// The cart is kept in the "cart" table: one row for each product,
+// with the username, the product_id and the quantity.
 
-// cart.php?buy=3 : put product 3 in the cart
+// cart.php?buy=3 : put one more of product 3 in the cart
 if (isset($_GET['buy'])) {
-    $_SESSION['cart'][] = (int) $_GET['buy'];   // (int) keeps only the number
-    header("Location: cart.php");               // open the cart again, without ?buy=
+    $product_id = (int) $_GET['buy'];   // (int) keeps only the number
+
+    // How many of this product are left in stock?
+    $query = "select stock from products where product_id = $product_id";
+    $result = $dbcnx->query($query);
+    $product = $result->fetch_assoc();
+    if (!$product) {
+        header("Location: index.php");  // there is no such product
+        exit;
+    }
+
+    // Is this product already in the cart?
+    $query = 'select quantity from cart '
+        . "where username = '$username' and product_id = $product_id";
+    $result = $dbcnx->query($query);
+
+    if ($result->num_rows > 0) {
+        // Yes: add 1 to the quantity, but not more than the stock
+        $row = $result->fetch_assoc();
+        if ($row['quantity'] < $product['stock']) {
+            $query = 'update cart set quantity = quantity + 1 '
+                . "where username = '$username' and product_id = $product_id";
+            $dbcnx->query($query);
+        } else {
+            header("Location: cart.php?nostock=1");
+            exit;
+        }
+    } else {
+        // No: put it in the cart with quantity 1
+        if ($product['stock'] > 0) {
+            $query = "insert into cart values ('$username', $product_id, 1)";
+            $dbcnx->query($query);
+        } else {
+            header("Location: cart.php?nostock=1");
+            exit;
+        }
+    }
+    header("Location: cart.php");   // open the cart again, without ?buy=
     exit;
 }
 
-// cart.php?remove=0 : take the first thing out of the cart
+// cart.php?remove=3 : take product 3 out of the cart
 if (isset($_GET['remove'])) {
-    unset($_SESSION['cart'][$_GET['remove']]);
+    $product_id = (int) $_GET['remove'];
+    $query = 'delete from cart '
+        . "where username = '$username' and product_id = $product_id";
+    $dbcnx->query($query);
     header("Location: cart.php");
     exit;
 }
+
+// Get everything in this user's cart
+$query = "select * from cart where username = '$username'";
+$cart = $dbcnx->query($query);
 
 $total = 0;   // the total price, added up in the table below
 ?>
@@ -63,7 +104,13 @@ $total = 0;   // the total price, added up in the table below
     <main>
       <!-- ===== Shopping Cart START ===== -->
       <h2>Your Shopping Cart</h2>
-      <?php if (count($_SESSION['cart']) == 0): ?>
+
+      <!-- cart.php?nostock=1 : the user tried to add more than there is in stock -->
+      <?php if (isset($_GET['nostock'])): ?>
+        <p>Sorry, there are no more of that product in stock.</p>
+      <?php endif; ?>
+
+      <?php if ($cart->num_rows == 0): ?>
         <p>Your cart is empty.</p>
         <p><a href="index.php">Continue shopping</a></p>
       <?php else: ?>
@@ -71,29 +118,36 @@ $total = 0;   // the total price, added up in the table below
           <tr>
             <th>Product</th>
             <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
             <th></th>
           </tr>
-          <!-- The foreach loop repeats the row below once for each product in the cart.
-               The "Remove" link tells cart.php which line to remove, for example cart.php?remove=0 -->
-          <?php foreach ($_SESSION['cart'] as $i => $id): ?>
+          <!-- The while loop repeats the row below once for each row of the cart table.
+               The "Remove" link tells cart.php which product to take out, for example cart.php?remove=3 -->
+          <?php while ($item = $cart->fetch_assoc()): ?>
             <?php
-            // Look up the product in the database
-            $query = "select * from products where id = $id";
+            // Look up the product's name and price in the products table
+            $query = 'select * from products where product_id = ' . $item['product_id'];
             $result = $dbcnx->query($query);
-            $row = $result->fetch_assoc();
-            if (!$row) {
-                continue;   // this product is not in the database (any more)
+            $product = $result->fetch_assoc();
+            if (!$product) {
+                continue;   // this product is not in the products table (any more)
             }
-            $total = $total + $row['price'];
+            $subtotal = $product['price'] * $item['quantity'];
+            $total = $total + $subtotal;
             ?>
             <tr>
-              <td><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></td>
-              <td>$<?= $row['price'] ?></td>
-              <td><a href="cart.php?remove=<?= $i ?>">Remove</a></td>
+              <td><?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?></td>
+              <td>$<?= $product['price'] ?></td>
+              <td><?= $item['quantity'] ?></td>
+              <td>$<?= number_format($subtotal, 2) ?></td>
+              <td><a href="cart.php?remove=<?= $item['product_id'] ?>">Remove</a></td>
             </tr>
-          <?php endforeach; ?>
+          <?php endwhile; ?>
           <tr>
             <th>Total</th>
+            <th></th>
+            <th></th>
             <th>$<?= number_format($total, 2) ?></th>
             <th></th>
           </tr>

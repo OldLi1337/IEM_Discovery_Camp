@@ -51,7 +51,8 @@ $result = $dbcnx->query($query);
           <th></th>
         </tr>
         <!-- The while loop repeats the row below once for each product.
-             The "Add to cart" link tells cart.php which product to add, for example cart.php?buy=3 -->
+             The "Add to cart" link tells cart.php which product to add (its product_id),
+             for example cart.php?buy=3 -->
         <?php while ($row = $result->fetch_assoc()): ?>
           <tr>
             <td><img src="images/<?= htmlspecialchars($row['image'], ENT_QUOTES, 'UTF-8') ?>" width="120" /></td>
@@ -59,7 +60,7 @@ $result = $dbcnx->query($query);
             <td>$<?= $row['price'] ?></td>
             <td><?= $row['stock'] ?></td>
             <?php if ($row['stock'] > 0): ?>
-              <td><a href="cart.php?buy=<?= $row['id'] ?>">Add to cart</a></td>
+              <td><a href="cart.php?buy=<?= $row['product_id'] ?>">Add to cart</a></td>
             <?php else: ?>
               <td>Sold out</td>
             <?php endif; ?>

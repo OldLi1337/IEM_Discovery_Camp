@@ -7,26 +7,69 @@ if (!isset($_SESSION['valid_user'])) {
     header("Location: login.html");
     exit;
 }
+$username = $_SESSION['valid_user'];
 
-// The first time, start with an empty cart
-if (!isset($_SESSION['cart'])) {
-    $_SESSION['cart'] = array();
-}
+$message = '';   // a message to show on the page if the payment cannot go ahead
 
 // The "Pay now" button sends the form back to this page
 if (isset($_POST['pay'])) {
-    // Take 1 off the stock of every product in the cart.
-    // A product that is in the cart twice loses 2.
-    foreach ($_SESSION['cart'] as $id) {
-        $query = 'update products set stock = stock - 1 '
-            . "where id = $id and stock > 0";
-        $dbcnx->query($query);
+    // 1. Read this user's cart and check there is enough stock of everything
+    $query = "select * from cart where username = '$username'";
+    $cart = $dbcnx->query($query);
+    $items = array();   // the products to pay for
+    $total = 0;
+    while ($item = $cart->fetch_assoc()) {
+        $query = 'select * from products where product_id = ' . $item['product_id'];
+        $result = $dbcnx->query($query);
+        $product = $result->fetch_assoc();
+        if (!$product) {
+            continue;   // this product is not in the products table (any more)
+        }
+        if ($item['quantity'] > $product['stock']) {
+            $message = 'Sorry, there are only ' . $product['stock'] . ' of '
+                . $product['name'] . ' left. Please change your cart.';
+        }
+        $item['price'] = $product['price'];
+        $items[] = $item;
+        $total = $total + $product['price'] * $item['quantity'];
     }
-    $_SESSION['cart'] = array();   // empty the cart
-    $dbcnx->close();
-    header("Location: success.php");
-    exit;
+    $total = round($total, 2);
+
+    if ($message == '' && count($items) > 0) {
+        // 2. Make a new order. The database gives it the next order_id.
+        $query = 'insert into orders (username, total) '
+            . "values ('$username', $total)";
+        $dbcnx->query($query);
+        $order_id = $dbcnx->insert_id;   // the order_id the database just gave
+
+        // 3. Put each product into order_items, and take it off the stock
+        foreach ($items as $item) {
+            $product_id = $item['product_id'];
+            $quantity = $item['quantity'];
+            $price = $item['price'];
+
+            $query = 'insert into order_items '
+                . "values ($order_id, $product_id, $quantity, $price)";
+            $dbcnx->query($query);
+
+            $query = "update products set stock = stock - $quantity "
+                . "where product_id = $product_id";
+            $dbcnx->query($query);
+        }
+
+        // 4. Empty this user's cart
+        $query = "delete from cart where username = '$username'";
+        $dbcnx->query($query);
+
+        $dbcnx->close();
+        header("Location: success.php?order=$order_id");
+        exit;
+    }
 }
+
+// Get everything in this user's cart, to show on the page
+$query = "select * from cart where username = '$username'";
+$cart = $dbcnx->query($query);
 
 $total = 0;   // the total price, added up in the table below
 ?>
@@ -63,7 +106,14 @@ $total = 0;   // the total price, added up in the table below
     <main>
       <!-- ===== Payment START ===== -->
       <h2>Payment</h2>
-      <?php if (count($_SESSION['cart']) == 0): ?>
+
+      <!-- If something is wrong (for example not enough stock), say so here -->
+      <?php if ($message != ''): ?>
+        <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
+        <p><a href="cart.php">Back to cart</a></p>
+      <?php endif; ?>
+
+      <?php if ($cart->num_rows == 0): ?>
         <p>There is nothing to pay for yet.</p>
         <p><a href="index.php">Go shopping</a></p>
       <?php else: ?>
@@ -72,31 +122,39 @@ $total = 0;   // the total price, added up in the table below
           <tr>
             <th>Product</th>
             <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
           </tr>
-          <!-- The foreach loop repeats the row below once for each product in the cart -->
-          <?php foreach ($_SESSION['cart'] as $id): ?>
+          <!-- The while loop repeats the row below once for each row of the cart table -->
+          <?php while ($item = $cart->fetch_assoc()): ?>
             <?php
-            // Look up the product in the database
-            $query = "select * from products where id = $id";
+            // Look up the product's name and price in the products table
+            $query = 'select * from products where product_id = ' . $item['product_id'];
             $result = $dbcnx->query($query);
-            $row = $result->fetch_assoc();
-            if (!$row) {
-                continue;   // this product is not in the database (any more)
+            $product = $result->fetch_assoc();
+            if (!$product) {
+                continue;   // this product is not in the products table (any more)
             }
-            $total = $total + $row['price'];
+            $subtotal = $product['price'] * $item['quantity'];
+            $total = $total + $subtotal;
             ?>
             <tr>
-              <td><?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?></td>
-              <td>$<?= $row['price'] ?></td>
+              <td><?= htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8') ?></td>
+              <td>$<?= $product['price'] ?></td>
+              <td><?= $item['quantity'] ?></td>
+              <td>$<?= number_format($subtotal, 2) ?></td>
             </tr>
-          <?php endforeach; ?>
+          <?php endwhile; ?>
           <tr>
             <th>Total</th>
+            <th></th>
+            <th></th>
             <th>$<?= number_format($total, 2) ?></th>
           </tr>
         </table>
         <!-- The "Pay now" button sends the form to payment.php (this page),
-             which lowers the stock and then opens success.php -->
+             which saves the order, lowers the stock, empties the cart
+             and then opens success.php -->
         <form action="payment.php" method="POST">
           <p><input type="submit" name="pay" value="Pay now" /></p>
         </form>
